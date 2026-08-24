@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Gooduconstructions | Luxury & Commercial Builders Tumkur</title>
+  <title>Gooduconstructions | Turnkey Civil & Luxury Interior Designers Tumkur</title>
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <!-- FontAwesome CDN -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- html2pdf.js for Direct High-Res Client-Side PDF Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
   <script>
     tailwind.config = {
@@ -59,38 +61,57 @@
     .modal-anim {
       animation: fadeInScale 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
+
+    /* Multi-page PDF Template Styling */
+    .pdf-page {
+      width: 794px;
+      height: 1120px;
+      padding: 48px;
+      background-color: #07080B;
+      color: #F8F7F4;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
   </style>
 </head>
 
 <body class="bg-warmgray text-slate-800 font-sans antialiased selection:bg-gold-500 selection:text-white flex flex-col min-h-screen">
 
-  <!-- Executive Top Bar -->
+  <!-- Executive Top Strip -->
   <div class="bg-obsidian-950 text-slate-400 text-[11px] font-medium tracking-wider uppercase border-b border-slate-800/80 py-2.5 px-4">
     <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
       <div class="flex items-center space-x-4">
         <span class="flex items-center"><i class="fa-solid fa-location-dot text-gold-500 mr-2 text-xs"></i> B.H. Road, Tumkur, Karnataka</span>
         <span class="hidden sm:inline-block text-slate-600">&bull;</span>
-        <span class="hidden sm:flex items-center"><i class="fa-solid fa-certificate text-gold-500 mr-2 text-xs"></i> TUDA & RERA Approved Quality</span>
+        <span class="hidden sm:flex items-center"><i class="fa-solid fa-certificate text-gold-500 mr-2 text-xs"></i> TUDA & RERA Approved &bull; Turnkey Civil + Interiors</span>
       </div>
       <div class="flex items-center space-x-4">
-        <a href="tel:+919876543210" class="hover:text-gold-400 transition flex items-center"><i class="fa-solid fa-phone text-gold-500 mr-1.5"></i> +91 98765 43210</a>
+        <a href="tel:+919876543210" class="text-gold-400 hover:text-white transition flex items-center font-bold">
+          <i class="fa-solid fa-phone-volume text-gold-500 mr-1.5"></i> Direct Line: +91 98765 43210
+        </a>
       </div>
     </div>
   </div>
 
-  <!-- Header Navigation -->
+  <!-- Main Floating Header -->
   <header class="glass-nav sticky top-0 z-40 border-b border-white/5">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-20">
         
-        <!-- Brand Signature -->
+        <!-- Logo -->
         <button type="button" onclick="navigate('home')" class="flex items-center space-x-3 text-left focus:outline-none">
           <div class="w-10 h-10 border border-gold-500/60 bg-gold-500/10 rounded flex items-center justify-center text-gold-400 text-lg shadow-inner flex-shrink-0">
             <i class="fa-solid fa-monument"></i>
           </div>
           <div>
             <span class="text-xl font-bold tracking-[0.2em] text-white uppercase block leading-none font-serif">GOODU</span>
-            <span class="text-[9px] tracking-[0.25em] font-medium text-gold-400 uppercase block mt-1">Constructions &bull; Tumkur</span>
+            <span class="text-[9px] tracking-[0.25em] font-medium text-gold-400 uppercase block mt-1">Constructions &bull; Interiors &bull; Tumkur</span>
           </div>
         </button>
 
@@ -98,21 +119,27 @@
         <nav class="hidden lg:flex items-center space-x-1 text-xs font-semibold uppercase tracking-widest text-slate-300">
           <button type="button" onclick="navigate('home')" class="nav-item px-3 py-2 rounded hover:text-gold-400 transition" data-view="home">Home</button>
           <button type="button" onclick="navigate('about')" class="nav-item px-3 py-2 rounded hover:text-gold-400 transition" data-view="about">Our Story</button>
-          <button type="button" onclick="navigate('projects')" class="nav-item px-3 py-2 rounded hover:text-gold-400 transition" data-view="projects">Developments</button>
+          <button type="button" onclick="navigate('projects')" class="nav-item px-3 py-2 rounded hover:text-gold-400 transition" data-view="projects">Civil Projects</button>
+          <button type="button" onclick="navigate('interior')" class="nav-item px-3 py-2 rounded hover:text-gold-400 transition text-gold-400 font-bold" data-view="interior">
+            <i class="fa-solid fa-wand-magic-sparkles mr-1 text-gold-500"></i> Interiors
+          </button>
           <button type="button" onclick="navigate('calculator')" class="nav-item px-3 py-2 rounded hover:text-gold-400 transition" data-view="calculator">Estimator</button>
           <button type="button" onclick="navigate('packages')" class="nav-item px-3 py-2 rounded hover:text-gold-400 transition" data-view="packages">Specifications</button>
           <button type="button" onclick="navigate('gallery')" class="nav-item px-3 py-2 rounded hover:text-gold-400 transition" data-view="gallery">Portfolio</button>
           <button type="button" onclick="navigate('contact')" class="nav-item px-3 py-2 rounded hover:text-gold-400 transition" data-view="contact">Contact</button>
         </nav>
 
-        <!-- CTA Signature -->
-        <div class="hidden sm:flex items-center space-x-4">
-          <button type="button" onclick="openLeadModal()" class="border border-gold-500/70 bg-gradient-to-r from-gold-600/30 to-gold-500/10 hover:from-gold-600 hover:to-gold-500 text-gold-300 hover:text-white px-5 py-2.5 rounded text-xs font-bold uppercase tracking-widest transition duration-300 shadow-sm">
-            Enquire Now
+        <!-- CTAs -->
+        <div class="hidden sm:flex items-center space-x-3">
+          <a href="tel:+919876543210" class="bg-slate-800/80 hover:bg-slate-800 text-gold-400 border border-slate-700 px-4 py-2.5 rounded text-xs font-bold uppercase tracking-wider transition flex items-center">
+            <i class="fa-solid fa-phone mr-2 text-gold-500"></i> Call Now
+          </a>
+          <button type="button" onclick="openLeadModal()" class="border border-gold-500/70 bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-obsidian-950 px-5 py-2.5 rounded text-xs font-bold uppercase tracking-widest transition duration-300 shadow-md">
+            <i class="fa-solid fa-download mr-1.5"></i> Get Brochure
           </button>
         </div>
 
-        <!-- Mobile Hamburger Button -->
+        <!-- Mobile Menu Hamburger -->
         <div class="lg:hidden">
           <button type="button" id="menuToggleBtn" aria-label="Toggle navigation menu" class="p-2 text-gold-400 hover:text-white focus:outline-none text-2xl">
             <i class="fa-solid fa-bars-staggered"></i>
@@ -125,15 +152,21 @@
     <div id="mobileMenu" class="hidden lg:hidden bg-obsidian-950/98 border-t border-slate-800 px-6 py-6 space-y-3 text-xs uppercase tracking-widest font-semibold text-slate-300">
       <button type="button" onclick="navigate('home')" class="block w-full text-left py-3 border-b border-slate-800/60 hover:text-gold-400">Home</button>
       <button type="button" onclick="navigate('about')" class="block w-full text-left py-3 border-b border-slate-800/60 hover:text-gold-400">Our Story</button>
-      <button type="button" onclick="navigate('projects')" class="block w-full text-left py-3 border-b border-slate-800/60 hover:text-gold-400">Developments (Projects)</button>
+      <button type="button" onclick="navigate('projects')" class="block w-full text-left py-3 border-b border-slate-800/60 hover:text-gold-400">Civil Projects</button>
+      <button type="button" onclick="navigate('interior')" class="block w-full text-left py-3 border-b border-slate-800/60 text-gold-400 font-bold">
+        <i class="fa-solid fa-wand-magic-sparkles mr-2"></i> Luxury Interior Design
+      </button>
       <button type="button" onclick="navigate('calculator')" class="block w-full text-left py-3 border-b border-slate-800/60 hover:text-gold-400">Cost Estimator</button>
       <button type="button" onclick="navigate('packages')" class="block w-full text-left py-3 border-b border-slate-800/60 hover:text-gold-400">Specifications & Packages</button>
       <button type="button" onclick="navigate('gallery')" class="block w-full text-left py-3 border-b border-slate-800/60 hover:text-gold-400">Visual Gallery</button>
-      <button type="button" onclick="navigate('contact')" class="block w-full text-left py-3 text-gold-400 font-bold">Request Consultation &rarr;</button>
+      <button type="button" onclick="navigate('contact')" class="block w-full text-left py-3 text-gold-400 font-bold">Contact Us</button>
+      <button type="button" onclick="openLeadModal()" class="block w-full text-center bg-gold-500 text-obsidian-950 py-3 rounded font-bold uppercase tracking-widest mt-4">
+        <i class="fa-solid fa-download mr-2"></i> Download Full PDF Brochure
+      </button>
     </div>
   </header>
 
-  <!-- ================= 10-SECOND LEAD GENERATION MODAL ================= -->
+  <!-- ================= 10-SECOND LEAD MODAL (UNLOCKS PDF DOWNLOAD) ================= -->
   <div id="leadModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-4">
     <div class="bg-obsidian-950 border border-gold-500/50 rounded-2xl max-w-lg w-full p-6 sm:p-8 text-white relative shadow-2xl modal-anim">
       <!-- Close Button -->
@@ -143,10 +176,10 @@
 
       <div class="text-center mb-6">
         <div class="inline-block border border-gold-500/40 bg-gold-500/10 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest text-gold-300 mb-2">
-          Complimentary Consultation
+          Complimentary Luxury PDF Download
         </div>
-        <h3 class="text-2xl sm:text-3xl font-serif font-bold text-white">Plan Your Build in Tumkur</h3>
-        <p class="text-xs text-slate-400 mt-1 font-light">Get a free site inspection & architectural BOQ estimate within 24 hours.</p>
+        <h3 class="text-2xl sm:text-3xl font-serif font-bold text-white">Get Our Complete 2026 Brochure</h3>
+        <p class="text-xs text-slate-400 mt-1 font-light">Includes itemized construction packages, modular kitchen blueprints, and design catalogs.</p>
       </div>
 
       <form id="popupLeadForm" onsubmit="processPopupLead(event)" class="space-y-3.5 text-xs">
@@ -155,17 +188,21 @@
           <input type="text" id="popName" required placeholder="e.g., Rajesh Kumar" class="w-full bg-slate-900 border border-slate-700 rounded p-3 text-white focus:outline-none focus:border-gold-500" />
         </div>
         <div>
-          <label class="block uppercase font-bold tracking-wider text-slate-300 mb-1">Phone / WhatsApp Number *</label>
+          <label class="block uppercase font-bold tracking-wider text-slate-300 mb-1">Phone Number *</label>
           <input type="tel" id="popPhone" required placeholder="+91 98765 00000" class="w-full bg-slate-900 border border-slate-700 rounded p-3 text-white focus:outline-none focus:border-gold-500" />
+        </div>
+        <div>
+          <label class="block uppercase font-bold tracking-wider text-slate-300 mb-1">Email Address *</label>
+          <input type="email" id="popEmail" required placeholder="rajesh@example.com" class="w-full bg-slate-900 border border-slate-700 rounded p-3 text-white focus:outline-none focus:border-gold-500" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block uppercase font-bold tracking-wider text-slate-300 mb-1">Project Type</label>
+            <label class="block uppercase font-bold tracking-wider text-slate-300 mb-1">Project Interest</label>
             <select id="popType" class="w-full bg-slate-900 border border-slate-700 rounded p-3 text-white focus:outline-none focus:border-gold-500">
-              <option value="Residential Villa">Residential Villa</option>
-              <option value="Commercial Complex">Commercial Complex</option>
-              <option value="Executive Office">Executive Office</option>
-              <option value="Turnkey Plan Only">Architectural Plan</option>
+              <option value="Turnkey Civil + Interior">Civil + Interior Design</option>
+              <option value="Luxury Interior Only">Interior Fitout Only</option>
+              <option value="Residential Villa">Residential Villa Civil</option>
+              <option value="Commercial Complex">Commercial Project</option>
             </select>
           </div>
           <div>
@@ -174,22 +211,22 @@
           </div>
         </div>
 
-        <button type="submit" id="popSubmitBtn" class="w-full bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-obsidian-950 font-bold py-3.5 rounded uppercase tracking-widest text-xs transition duration-300 shadow-xl mt-2">
-          Get Instant Free Quote &rarr;
+        <button type="submit" id="popSubmitBtn" class="w-full bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-obsidian-950 font-bold py-3.5 rounded uppercase tracking-widest text-xs transition duration-300 shadow-xl mt-2 flex items-center justify-center">
+          <i class="fa-solid fa-file-pdf mr-2"></i> Submit & Download PDF Brochure
         </button>
+        <div id="popStatusMsg" class="hidden text-center text-xs font-bold text-emerald-400 bg-emerald-950/80 border border-emerald-800 py-2.5 rounded mt-2"></div>
       </form>
     </div>
   </div>
 
-  <!-- Dynamic Views Container -->
+  <!-- Dynamic Views -->
   <main class="flex-grow">
 
-    <!-- ================= 1. HOME VIEW (HERO WITH VIDEO BACKGROUND) ================= -->
+    <!-- ================= 1. HOME VIEW (HERO VIDEO BACKGROUND) ================= -->
     <section id="view-home" class="page-view">
-      <!-- Luxury Video Hero Section -->
       <div class="relative bg-obsidian-950 text-white min-h-[85vh] flex items-center justify-center overflow-hidden px-4 sm:px-6 lg:px-8 py-20">
         
-        <!-- High-End Architectural Video Background -->
+        <!-- Video Background -->
         <video 
           autoplay 
           loop 
@@ -197,41 +234,41 @@
           playsinline 
           preload="auto"
           poster="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80"
-          class="absolute inset-0 w-full h-full object-cover object-center z-0 filter brightness-[0.75]">
+          class="absolute inset-0 w-full h-full object-cover object-center z-0 filter brightness-[0.70]">
           <source src="https://assets.mixkit.co/videos/preview/mixkit-modern-apartment-building-exterior-4414-large.mp4" type="video/mp4" />
         </video>
 
-        <!-- Obsidian & Champagne Gold Gradient Overlay -->
+        <!-- Gradient Contrast Filter -->
         <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/70 to-obsidian-950/85 z-[1]"></div>
         <div class="absolute inset-0 bg-[radial-gradient(#C5A059_1px,transparent_1px)] [background-size:24px_24px] opacity-15 z-[2]"></div>
 
         <div class="max-w-4xl mx-auto text-center relative z-10">
           <div class="inline-flex items-center space-x-2 border border-gold-500/40 bg-obsidian-950/80 px-4 py-1.5 rounded-full mb-6 backdrop-blur-md">
             <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
-            <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-gold-300">Tumkur's Premier Turnkey Builders</span>
+            <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-gold-300">Tumkur's Turnkey Civil & Interior Pioneers</span>
           </div>
           
           <h1 class="text-3xl sm:text-6xl lg:text-7xl font-serif font-normal tracking-tight text-white leading-tight mb-6">
-            Landmark Living. <br />
-            <span class="italic font-light gold-gradient-text">Engineered for Generations.</span>
+            Landmark Structures. <br />
+            <span class="italic font-light gold-gradient-text">Bespoke Interior Luxury.</span>
           </h1>
 
           <p class="text-slate-200 text-sm sm:text-lg font-light leading-relaxed max-w-2xl mx-auto mb-10 drop-shadow">
-            Inspired by premier Indian architectural standards, Gooduconstructions delivers bespoke residential estates, commercial hubs, and Grade-A retail infrastructure across Tumkur.
+            From foundation soil testing to handcrafted Italian modular kitchens and teak finishes, Gooduconstructions delivers complete architectural perfection in Tumkur.
           </p>
 
           <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button type="button" onclick="navigate('projects')" class="w-full sm:w-auto bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-obsidian-950 font-bold px-8 py-4 rounded text-xs uppercase tracking-[0.2em] transition duration-300 shadow-2xl">
-              Explore Developments
-            </button>
-            <button type="button" onclick="navigate('calculator')" class="w-full sm:w-auto border border-gold-500/40 hover:border-gold-400 bg-obsidian-900/80 hover:bg-obsidian-900 text-white font-semibold px-8 py-4 rounded text-xs uppercase tracking-[0.2em] transition duration-300 backdrop-blur-sm">
-              Calculate Investment
+            <a href="tel:+919876543210" class="w-full sm:w-auto bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-obsidian-950 font-bold px-8 py-4 rounded text-xs uppercase tracking-[0.2em] transition duration-300 shadow-2xl flex items-center justify-center">
+              <i class="fa-solid fa-phone-volume mr-2 text-sm"></i> Call Chief Engineer
+            </a>
+            <button type="button" onclick="openLeadModal()" class="w-full sm:w-auto border border-gold-500/50 hover:border-gold-400 bg-obsidian-900/80 hover:bg-obsidian-900 text-white font-semibold px-8 py-4 rounded text-xs uppercase tracking-[0.2em] transition duration-300 backdrop-blur-sm flex items-center justify-center">
+              <i class="fa-solid fa-download mr-2 text-gold-400"></i> Download PDF Brochure
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Institutional Metrics Strip -->
+      <!-- Metrics -->
       <div class="bg-obsidian-950 border-y border-white/5 py-10 px-4">
         <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           <div class="border-r border-slate-800/80 pr-2">
@@ -240,7 +277,7 @@
           </div>
           <div class="border-r border-slate-800/80 pr-2 md:border-r">
             <div class="font-serif text-3xl sm:text-5xl text-gold-400">1.2M+</div>
-            <div class="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-slate-400 mt-1">Sq. Ft Developed</div>
+            <div class="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-slate-400 mt-1">Sq. Ft Built</div>
           </div>
           <div class="border-r border-slate-800/80 pr-2">
             <div class="font-serif text-3xl sm:text-5xl text-gold-400">100%</div>
@@ -248,238 +285,181 @@
           </div>
           <div>
             <div class="font-serif text-3xl sm:text-5xl text-gold-400">10 Yrs</div>
-            <div class="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-slate-400 mt-1">RCC Structural Warranty</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Core Disciplines -->
-      <div class="max-w-7xl mx-auto py-20 px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 border-b border-slate-200 pb-6">
-          <div>
-            <span class="text-xs uppercase font-bold tracking-[0.25em] text-gold-600">Specializations</span>
-            <h2 class="text-3xl sm:text-4xl font-serif text-obsidian-900 mt-1">Crafting Built Environments in Tumkur</h2>
-          </div>
-          <p class="text-slate-500 text-xs sm:text-sm max-w-md mt-4 md:mt-0 font-light">
-            Merging civil engineering precision with architectural beauty, designed for Tumkur’s vibrant growth.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div class="bg-white p-8 rounded-lg border border-slate-200/80 hover:border-gold-500/50 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-            <div>
-              <div class="w-12 h-12 bg-obsidian-900 text-gold-400 rounded flex items-center justify-center text-xl mb-6">
-                <i class="fa-solid fa-house-chimney-window"></i>
-              </div>
-              <h3 class="text-xl font-serif font-bold text-slate-900 mb-3">Residential Estates & Villas</h3>
-              <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6 font-light">
-                Tailored independent bungalows, duplex estates, and modern villas built with certified Fe550D TMT reinforcement, Vastu orientation, and landscaped privacy.
-              </p>
-            </div>
-            <button type="button" onclick="navigate('projects', 'residential')" class="text-xs uppercase font-bold tracking-widest text-gold-600 hover:text-gold-700 flex items-center">
-              Explore Living Spaces <i class="fa-solid fa-arrow-right-long ml-2"></i>
-            </button>
-          </div>
-
-          <div class="bg-white p-8 rounded-lg border border-slate-200/80 hover:border-gold-500/50 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-            <div>
-              <div class="w-12 h-12 bg-obsidian-900 text-gold-400 rounded flex items-center justify-center text-xl mb-6">
-                <i class="fa-solid fa-city"></i>
-              </div>
-              <h3 class="text-xl font-serif font-bold text-slate-900 mb-3">Commercial & Retail Arcades</h3>
-              <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6 font-light">
-                High-yield commercial plazas, retail anchor centers, and corporate office complexes along Tumkur’s key commercial corridors like B.H. Road and Sira Road.
-              </p>
-            </div>
-            <button type="button" onclick="navigate('projects', 'commercial')" class="text-xs uppercase font-bold tracking-widest text-gold-600 hover:text-gold-700 flex items-center">
-              Explore Commercial <i class="fa-solid fa-arrow-right-long ml-2"></i>
-            </button>
-          </div>
-
-          <div class="bg-white p-8 rounded-lg border border-slate-200/80 hover:border-gold-500/50 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-            <div>
-              <div class="w-12 h-12 bg-obsidian-900 text-gold-400 rounded flex items-center justify-center text-xl mb-6">
-                <i class="fa-solid fa-compass-drafting"></i>
-              </div>
-              <h3 class="text-xl font-serif font-bold text-slate-900 mb-3">Turnkey Masterplanning & EPC</h3>
-              <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6 font-light">
-                Single-source engineering, municipal plan sanctions, 3D structural rendering, interior execution, and penalty-backed delivery timelines.
-              </p>
-            </div>
-            <button type="button" onclick="navigate('calculator')" class="text-xs uppercase font-bold tracking-widest text-gold-600 hover:text-gold-700 flex items-center">
-              Launch Cost Estimator <i class="fa-solid fa-arrow-right-long ml-2"></i>
-            </button>
+            <div class="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-slate-400 mt-1">Warranty Guarantee</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= 2. ABOUT US ================= -->
+    <!-- ================= 2. INTERIOR DESIGNING PAGE ================= -->
+    <section id="view-interior" class="page-view hidden py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs uppercase tracking-[0.25em] font-bold text-gold-600">Tailored Spaces</span>
+        <h2 class="text-3xl sm:text-5xl font-serif text-obsidian-900 mt-2">Bespoke Luxury Interiors</h2>
+        <p class="text-slate-500 text-xs sm:text-sm font-light mt-3">From factory-crafted modular kitchens to hand-carved teak millwork and acoustic false ceilings in Tumkur homes.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+        <!-- Modular Kitchen -->
+        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col justify-between">
+          <div class="h-64 bg-slate-900 relative flex items-center justify-center p-6 text-center text-slate-400">
+            <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRP-MkSjwhJ1Tqe0_4CrUSWW4TlkmQcWy2MbRH1l8_-ZVxDenIiI6yOCpa5L_qK88jqXhwhFdxSwK4HoqM" alt="Modular Kitchen" class="w-full h-full object-cover absolute inset-0" />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-transparent opacity-80"></div>
+            <span class="absolute top-4 left-4 bg-gold-500 text-obsidian-950 text-[10px] font-black uppercase px-2.5 py-1 rounded tracking-widest">Kitchen Studio</span>
+            <span class="absolute bottom-4 left-4 text-white font-serif text-lg">German Modular Kitchens</span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-serif font-bold text-slate-900 mb-2">High-Gloss Acrylic & Quartz Countertops</h3>
+            <p class="text-slate-600 text-xs sm:text-sm font-light leading-relaxed mb-4">
+              Waterproof BWP 710 Marine ply carcasses fitted with Hafele/Hettich soft-close tandem drawers, tall pantries, and integrated chimney extraction.
+            </p>
+            <div class="flex flex-wrap gap-2 text-[11px] font-semibold text-gold-700">
+              <span class="bg-amber-50 px-2.5 py-1 rounded border border-amber-200">10-Year Warranty</span>
+              <span class="bg-amber-50 px-2.5 py-1 rounded border border-amber-200">Anti-Termite Marine Ply</span>
+              <span class="bg-amber-50 px-2.5 py-1 rounded border border-amber-200">Soft-Close Hardware</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Master Suites & Wardrobes -->
+        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col justify-between">
+          <div class="h-64 bg-slate-900 relative flex items-center justify-center p-6 text-center text-slate-400">
+            <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcQTso1eSKcCUZwRFkw4Wq7gw0kJ9-iAV0XbIxBI0rL__853m6JguEPU3IKFxrPm1b41pofEGS63FqVtwrI" alt="Master Suite Wardrobe" class="w-full h-full object-cover absolute inset-0" />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-transparent opacity-80"></div>
+            <span class="absolute top-4 left-4 bg-slate-800 text-gold-400 border border-gold-500/40 text-[10px] font-black uppercase px-2.5 py-1 rounded tracking-widest">Master Bedroom</span>
+            <span class="absolute bottom-4 left-4 text-white font-serif text-lg">Walk-in Closets & Paneling</span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-serif font-bold text-slate-900 mb-2">Floor-to-Ceiling Lacquered Glass Closets</h3>
+            <p class="text-slate-600 text-xs sm:text-sm font-light leading-relaxed mb-4">
+              Integrated sensor LED profile lighting, velvet jewelry organizers, acoustic upholstered headboard backdrops, and fluted charcoal louvers.
+            </p>
+            <div class="flex flex-wrap gap-2 text-[11px] font-semibold text-gold-700">
+              <span class="bg-amber-50 px-2.5 py-1 rounded border border-amber-200">Lacquered Glass</span>
+              <span class="bg-amber-50 px-2.5 py-1 rounded border border-amber-200">Sensor Profile Lighting</span>
+              <span class="bg-amber-50 px-2.5 py-1 rounded border border-amber-200">Acoustic Wall Panels</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interior CTA Strip -->
+      <div class="bg-obsidian-950 border border-gold-500/30 rounded-2xl p-8 sm:p-12 text-white flex flex-col md:flex-row justify-between items-center gap-6">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-gold-400 font-bold">Tumkur Interior Consultation</span>
+          <h3 class="text-2xl sm:text-3xl font-serif font-bold text-white mt-1">Book 3D Design Session With Our Interior Architect</h3>
+          <p class="text-xs text-slate-400 mt-2 font-light">Includes site measurement, 3D photorealistic render, and material sample kits.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+          <a href="tel:+919876543210" class="bg-gold-500 hover:bg-gold-400 text-obsidian-950 text-center font-bold px-6 py-3.5 rounded text-xs uppercase tracking-widest transition">
+            <i class="fa-solid fa-phone mr-2"></i> Call: +91 98765 43210
+          </a>
+          <button type="button" onclick="openLeadModal()" class="border border-white/20 hover:border-gold-400 text-white text-center font-bold px-6 py-3.5 rounded text-xs uppercase tracking-widest transition">
+            <i class="fa-solid fa-download mr-1.5"></i> Download PDF Catalog
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. ABOUT US ================= -->
     <section id="view-about" class="page-view hidden py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-6 space-y-6">
           <div class="text-xs uppercase tracking-[0.25em] font-bold text-gold-600">The Goodu Heritage</div>
           <h2 class="text-3xl sm:text-5xl font-serif text-obsidian-900 leading-tight">
-            Setting the Benchmark for Civil Excellence in Tumkur
+            Setting the Benchmark for Civil & Interior Excellence in Tumkur
           </h2>
           <p class="text-slate-600 leading-relaxed font-light text-sm sm:text-base">
-            Inspired by the architectural discipline of India’s top builders, <strong>Gooduconstructions</strong> was founded in Tumkur to bring corporate transparency, branded materials, and uncompromising structural integrity to every client.
+            <strong>Gooduconstructions</strong> provides complete turnkey building solutions in Tumkur: from foundation concrete curing and TUDA sanctioning to factory-crafted modular interiors.
           </p>
-          <p class="text-slate-600 leading-relaxed font-light text-xs sm:text-sm">
-            Whether constructing a private luxury sanctuary at SS Puram or high-capacity retail spaces along B.H. Road, our site engineers implement strict multi-stage quality gates: from soil bearing capacity tests and Fe550D ultrasonic rebar testing to computerized concrete mix curing.
-          </p>
-          
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-slate-200">
             <div>
               <h4 class="font-serif text-lg font-bold text-obsidian-900">Institutional Governance</h4>
-              <p class="text-xs text-slate-500 mt-1">Complete itemized Bill of Quantities (BOQ) with zero hidden contractor markups.</p>
+              <p class="text-xs text-slate-500 mt-1">Complete itemized Bill of Quantities (BOQ) with zero contractor markups.</p>
             </div>
             <div>
               <h4 class="font-serif text-lg font-bold text-obsidian-900">100% Brand Guarantee</h4>
-              <p class="text-xs text-slate-500 mt-1">Direct tie-ups with Tata Tiscon, Ultratech, Jaquar, and Asian Paints.</p>
+              <p class="text-xs text-slate-500 mt-1">Tata Tiscon, Ultratech, Hafele, Greenlam, and Asian Paints certified.</p>
             </div>
           </div>
         </div>
 
         <div class="lg:col-span-6">
-          <div class="bg-obsidian-950 p-6 sm:p-10 rounded-lg text-white relative shadow-2xl border border-gold-500/20">
-            <div class="text-xs uppercase tracking-[0.3em] text-gold-400 font-bold mb-6">Our Construction Charter</div>
-            
-            <div class="space-y-6">
-              <div class="border-l-2 border-gold-500 pl-4">
-                <span class="text-[10px] text-gold-300 font-semibold uppercase">Pillar 01</span>
-                <h4 class="text-base font-serif font-bold text-white mt-0.5">Penalty-Backed Completion</h4>
-                <p class="text-xs text-slate-400 font-light mt-1">Guaranteed milestone delivery dates backed by contractual timeline accountability.</p>
-              </div>
-
-              <div class="border-l-2 border-gold-500 pl-4">
-                <span class="text-[10px] text-gold-300 font-semibold uppercase">Pillar 02</span>
-                <h4 class="text-base font-serif font-bold text-white mt-0.5">Tumkur Municipal Authority Expertise</h4>
-                <p class="text-xs text-slate-400 font-light mt-1">Seamless TUDA approvals, layout sanctioning, and compliance with municipal bylaws.</p>
-              </div>
-
-              <div class="border-l-2 border-gold-500 pl-4">
-                <span class="text-[10px] text-gold-300 font-semibold uppercase">Pillar 03</span>
-                <h4 class="text-base font-serif font-bold text-white mt-0.5">Daily Cloud Logs</h4>
-                <p class="text-xs text-slate-400 font-light mt-1">Clients receive daily photo logs, material test reports, and progress updates via WhatsApp & Cloud.</p>
-              </div>
+          <div class="bg-obsidian-950 p-6 sm:p-10 rounded-lg text-white shadow-2xl border border-gold-500/20 space-y-6">
+            <div class="text-xs uppercase tracking-[0.3em] text-gold-400 font-bold">Construction & Interior Charter</div>
+            <div class="border-l-2 border-gold-500 pl-4">
+              <h4 class="text-base font-serif font-bold text-white">Turnkey Accountability</h4>
+              <p class="text-xs text-slate-400 font-light mt-1">One single point of contact for civil structure, electrical, plumbing, and interior carpentry.</p>
+            </div>
+            <div class="border-l-2 border-gold-500 pl-4">
+              <h4 class="text-base font-serif font-bold text-white">45-Day Interior Handover</h4>
+              <p class="text-xs text-slate-400 font-light mt-1">Factory-pressed modular components assembled with zero on-site delays.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= 3. DEVELOPMENTS & PROJECTS ================= -->
+    <!-- ================= 4. PROJECTS / DEVELOPMENTS ================= -->
     <section id="view-projects" class="page-view hidden py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <div class="text-center max-w-3xl mx-auto mb-10">
-        <span class="text-xs uppercase tracking-[0.25em] font-bold text-gold-600">Portfolio & Case Studies</span>
-        <h2 class="text-3xl sm:text-5xl font-serif text-obsidian-900 mt-2">Signature Developments</h2>
-        <p class="text-slate-500 text-xs sm:text-sm font-light mt-2">Filter by sector to explore delivered and ongoing structures in Tumkur.</p>
-
-        <!-- Filter Buttons -->
-        <div class="flex flex-wrap justify-center gap-2 mt-6">
-          <button type="button" onclick="filterProjects('all')" id="btn-filter-all" class="filter-tab-btn px-4 sm:px-6 py-2.5 rounded text-xs uppercase font-bold tracking-wider transition bg-obsidian-950 text-gold-400 shadow">
-            All Projects
-          </button>
-          <button type="button" onclick="filterProjects('residential')" id="btn-filter-residential" class="filter-tab-btn px-4 sm:px-6 py-2.5 rounded text-xs uppercase font-bold tracking-wider transition bg-slate-200 text-slate-700 hover:bg-slate-300">
-            Residential Living
-          </button>
-          <button type="button" onclick="filterProjects('commercial')" id="btn-filter-commercial" class="filter-tab-btn px-4 sm:px-6 py-2.5 rounded text-xs uppercase font-bold tracking-wider transition bg-slate-200 text-slate-700 hover:bg-slate-300">
-            Commercial & Retail
-          </button>
-          <button type="button" onclick="filterProjects('office')" id="btn-filter-office" class="filter-tab-btn px-4 sm:px-6 py-2.5 rounded text-xs uppercase font-bold tracking-wider transition bg-slate-200 text-slate-700 hover:bg-slate-300">
-            Executive Offices
-          </button>
-        </div>
+        <span class="text-xs uppercase tracking-[0.25em] font-bold text-gold-600">Portfolio</span>
+        <h2 class="text-3xl sm:text-5xl font-serif text-obsidian-900 mt-2">Civil Developments</h2>
+        <p class="text-slate-500 text-xs sm:text-sm font-light mt-2">Explore delivered and ongoing structures across Tumkur.</p>
       </div>
 
-      <!-- Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        
-        <!-- Project 1 -->
-        <div class="project-item residential bg-white rounded-lg border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
-          <div class="h-56 bg-obsidian-900 relative flex items-center justify-center p-6 text-center text-slate-400 group">
-            <i class="fa-solid fa-house-chimney text-6xl text-gold-500/30 group-hover:scale-110 transition duration-500"></i>
-            <span class="absolute top-4 left-4 bg-gold-500 text-obsidian-950 text-[10px] font-black uppercase px-2.5 py-1 rounded tracking-widest">Residential</span>
-            <span class="absolute bottom-4 left-4 text-white font-serif text-lg">The Sovana Villa</span>
+        <div class="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-sm p-6 flex flex-col justify-between">
+          <div>
+            <span class="bg-gold-500 text-obsidian-950 text-[10px] font-black uppercase px-2 py-0.5 rounded">Residential</span>
+            <h3 class="font-serif text-xl font-bold mt-3">The Sovana Villa (4 BHK)</h3>
+            <p class="text-xs text-slate-500 mb-2"><i class="fa-solid fa-location-dot mr-1"></i> SS Puram, Tumkur</p>
+            <p class="text-slate-600 text-xs font-light">4,200 sq.ft duplex estate with Italian marble flooring and landscaped terrace.</p>
           </div>
-          <div class="p-6 flex-grow flex flex-col justify-between">
-            <div>
-              <div class="flex items-center text-xs text-slate-500 mb-2 font-medium">
-                <i class="fa-solid fa-location-dot text-gold-600 mr-1.5"></i> SS Puram Main Road, Tumkur
-              </div>
-              <p class="text-slate-600 text-xs sm:text-sm font-light leading-relaxed">
-                4,200 sq.ft ultra-luxury 4 BHK duplex featuring Italian marble flooring, double-height living foyer, solar integration, and landscaped terrace garden.
-              </p>
-            </div>
-            <div class="mt-6 pt-4 border-t border-slate-100 flex justify-between items-center text-xs font-semibold">
-              <span class="text-slate-600">4 BHK Duplex Estate</span>
-              <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Handed Over</span>
-            </div>
+          <div class="mt-4 pt-4 border-t border-slate-100 flex justify-between text-xs font-semibold">
+            <span>Completed & Handed Over</span>
+            <span class="text-emerald-700">100% Quality Pass</span>
           </div>
         </div>
 
-        <!-- Project 2 -->
-        <div class="project-item commercial bg-white rounded-lg border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
-          <div class="h-56 bg-obsidian-900 relative flex items-center justify-center p-6 text-center text-slate-400 group">
-            <i class="fa-solid fa-shop text-6xl text-gold-500/30 group-hover:scale-110 transition duration-500"></i>
-            <span class="absolute top-4 left-4 bg-slate-800 text-gold-400 text-[10px] font-black uppercase px-2.5 py-1 rounded tracking-widest border border-gold-500/30">Commercial</span>
-            <span class="absolute bottom-4 left-4 text-white font-serif text-lg">Goodu Galleria</span>
+        <div class="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-sm p-6 flex flex-col justify-between">
+          <div>
+            <span class="bg-slate-800 text-gold-400 text-[10px] font-black uppercase px-2 py-0.5 rounded">Commercial</span>
+            <h3 class="font-serif text-xl font-bold mt-3">Goodu Galleria Arcade</h3>
+            <p class="text-xs text-slate-500 mb-2"><i class="fa-solid fa-location-dot mr-1"></i> B.H. Road, Tumkur</p>
+            <p class="text-slate-600 text-xs font-light">18,500 sq.ft G+4 retail complex with glass curtain elevation and basement parking.</p>
           </div>
-          <div class="p-6 flex-grow flex flex-col justify-between">
-            <div>
-              <div class="flex items-center text-xs text-slate-500 mb-2 font-medium">
-                <i class="fa-solid fa-location-dot text-gold-600 mr-1.5"></i> B.H. Road Promenade, Tumkur
-              </div>
-              <p class="text-slate-600 text-xs sm:text-sm font-light leading-relaxed">
-                G+4 high-visibility retail complex with glass curtain elevation, multi-level basement parking, central fire suppression, and heavy floor loading capacity.
-              </p>
-            </div>
-            <div class="mt-6 pt-4 border-t border-slate-100 flex justify-between items-center text-xs font-semibold">
-              <span class="text-slate-600">18,500 sq.ft Retail</span>
-              <span class="text-blue-700 bg-blue-50 px-2 py-0.5 rounded">Q4 2026 Delivery</span>
-            </div>
+          <div class="mt-4 pt-4 border-t border-slate-100 flex justify-between text-xs font-semibold">
+            <span>Commercial Retail</span>
+            <span class="text-blue-700">Under Construction</span>
           </div>
         </div>
 
-        <!-- Project 3 -->
-        <div class="project-item office bg-white rounded-lg border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
-          <div class="h-56 bg-obsidian-900 relative flex items-center justify-center p-6 text-center text-slate-400 group">
-            <i class="fa-solid fa-building-user text-6xl text-gold-500/30 group-hover:scale-110 transition duration-500"></i>
-            <span class="absolute top-4 left-4 bg-slate-800 text-gold-400 text-[10px] font-black uppercase px-2.5 py-1 rounded tracking-widest border border-gold-500/30">Office</span>
-            <span class="absolute bottom-4 left-4 text-white font-serif text-lg">Summit Corporate Tower</span>
+        <div class="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-sm p-6 flex flex-col justify-between">
+          <div>
+            <span class="bg-slate-800 text-gold-400 text-[10px] font-black uppercase px-2 py-0.5 rounded">Office</span>
+            <h3 class="font-serif text-xl font-bold mt-3">Summit Corporate Tower</h3>
+            <p class="text-xs text-slate-500 mb-2"><i class="fa-solid fa-location-dot mr-1"></i> Batwadi, Tumkur</p>
+            <p class="text-slate-600 text-xs font-light">Grade-A enterprise office hub engineered for financial and IT enterprises.</p>
           </div>
-          <div class="p-6 flex-grow flex flex-col justify-between">
-            <div>
-              <div class="flex items-center text-xs text-slate-500 mb-2 font-medium">
-                <i class="fa-solid fa-location-dot text-gold-600 mr-1.5"></i> Batwadi Industrial Corridor, Tumkur
-              </div>
-              <p class="text-slate-600 text-xs sm:text-sm font-light leading-relaxed">
-                Grade-A corporate office hub engineered for financial and IT enterprises with dual power redundancy, high-speed elevators, and acoustic conference spaces.
-              </p>
-            </div>
-            <div class="mt-6 pt-4 border-t border-slate-100 flex justify-between items-center text-xs font-semibold">
-              <span class="text-slate-600">12,000 sq.ft Office</span>
-              <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Completed</span>
-            </div>
+          <div class="mt-4 pt-4 border-t border-slate-100 flex justify-between text-xs font-semibold">
+            <span>12,000 sq.ft</span>
+            <span class="text-emerald-700">Completed</span>
           </div>
         </div>
-
       </div>
     </section>
 
-    <!-- ================= 4. REAL-TIME ESTIMATOR ================= -->
+    <!-- ================= 5. ESTIMATOR ================= -->
     <section id="view-calculator" class="page-view hidden py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       <div class="text-center max-w-2xl mx-auto mb-10">
         <span class="text-xs uppercase tracking-[0.25em] font-bold text-gold-600">Financial Planning</span>
         <h2 class="text-3xl sm:text-5xl font-serif text-obsidian-900 mt-2">Construction Cost Estimator</h2>
-        <p class="text-slate-500 text-xs sm:text-sm font-light mt-2">Calculate your expected civil and turnkey finishing investment in Tumkur.</p>
       </div>
 
-      <div class="bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden">
-        <div class="grid grid-cols-1 lg:grid-cols-12">
-          
-          <div class="lg:col-span-7 p-6 sm:p-10 space-y-6">
+      <div class="bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden p-6 sm:p-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-7 space-y-6">
             <div>
               <div class="flex justify-between items-center mb-2">
                 <label class="text-xs uppercase tracking-wider font-bold text-slate-800">Total Built-Up Area</label>
@@ -491,24 +471,24 @@
             <div>
               <label class="block text-xs uppercase tracking-wider font-bold text-slate-800 mb-2">Specification Tier</label>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <button type="button" onclick="selectTier(1890, this)" class="tier-btn bg-slate-100 text-slate-700 border border-slate-200 p-3 rounded text-left transition">
+                <button type="button" onclick="selectTier(1890, this)" class="tier-btn bg-slate-100 text-slate-700 border border-slate-200 p-3 rounded text-left">
                   <div class="text-[10px] uppercase font-bold text-slate-500">Classic</div>
-                  <div class="text-sm font-extrabold text-slate-900">₹1,890 <span class="text-[10px] font-normal text-slate-500">/sqft</span></div>
+                  <div class="text-sm font-extrabold text-slate-900">₹1,890/sqft</div>
                 </button>
-                <button type="button" onclick="selectTier(2290, this)" class="tier-btn active bg-obsidian-950 text-gold-400 border border-gold-500 p-3 rounded text-left transition shadow">
+                <button type="button" onclick="selectTier(2290, this)" class="tier-btn active bg-obsidian-950 text-gold-400 border border-gold-500 p-3 rounded text-left shadow">
                   <div class="text-[10px] uppercase font-bold text-gold-300">Executive</div>
-                  <div class="text-sm font-extrabold text-white">₹2,290 <span class="text-[10px] font-normal text-slate-400">/sqft</span></div>
+                  <div class="text-sm font-extrabold text-white">₹2,290/sqft</div>
                 </button>
-                <button type="button" onclick="selectTier(2750, this)" class="tier-btn bg-slate-100 text-slate-700 border border-slate-200 p-3 rounded text-left transition">
+                <button type="button" onclick="selectTier(2750, this)" class="tier-btn bg-slate-100 text-slate-700 border border-slate-200 p-3 rounded text-left">
                   <div class="text-[10px] uppercase font-bold text-slate-500">Imperial</div>
-                  <div class="text-sm font-extrabold text-slate-900">₹2,750 <span class="text-[10px] font-normal text-slate-500">/sqft</span></div>
+                  <div class="text-sm font-extrabold text-slate-900">₹2,750/sqft</div>
                 </button>
               </div>
             </div>
 
             <div>
-              <label class="block text-xs uppercase tracking-wider font-bold text-slate-800 mb-2">Structure Height</label>
-              <select id="floorMultiplierSelect" onchange="runEstimator()" class="w-full bg-slate-50 border border-slate-300 rounded p-3 text-xs font-semibold text-slate-800 focus:outline-gold-500">
+              <label class="block text-xs uppercase tracking-wider font-bold text-slate-800 mb-2">Elevation Structure</label>
+              <select id="floorMultiplierSelect" onchange="runEstimator()" class="w-full bg-slate-50 border border-slate-300 rounded p-3 text-xs font-semibold text-slate-800">
                 <option value="1.0">Ground Floor Only (G)</option>
                 <option value="1.04">Ground + 1 Floor (G+1)</option>
                 <option value="1.08">Ground + 2 Floors (G+2)</option>
@@ -517,154 +497,114 @@
             </div>
           </div>
 
-          <!-- Output Panel -->
-          <div class="lg:col-span-5 bg-obsidian-950 p-6 sm:p-10 text-white flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-slate-800">
+          <div class="lg:col-span-5 bg-obsidian-950 p-6 rounded-lg text-white flex flex-col justify-between">
             <div>
               <span class="text-[10px] uppercase tracking-[0.3em] font-bold text-gold-400">Estimated Project Outlay</span>
-              <div class="mt-3 mb-6">
-                <div class="text-3xl sm:text-4xl font-serif text-white font-normal" id="outTotalSum">₹47,63,200</div>
-                <div class="text-[11px] text-slate-400 mt-1 font-light">*Turnkey scope including civil, finishing, electrical & plumbing.</div>
-              </div>
-
-              <div class="space-y-3 text-xs">
-                <div class="flex justify-between pb-2 border-b border-slate-800">
-                  <span class="text-slate-400 font-light">RCC Structure & Walls (52%)</span>
-                  <span class="font-bold text-slate-200" id="outRcc">₹24,76,864</span>
-                </div>
-                <div class="flex justify-between pb-2 border-b border-slate-800">
-                  <span class="text-slate-400 font-light">Finishes & Woodwork (26%)</span>
-                  <span class="font-bold text-slate-200" id="outFinish">₹12,38,432</span>
-                </div>
-                <div class="flex justify-between pb-2 border-b border-slate-800">
-                  <span class="text-slate-400 font-light">Plumbing & Electricals (14%)</span>
-                  <span class="font-bold text-slate-200" id="outMep">₹6,66,848</span>
-                </div>
-                <div class="flex justify-between pb-2 border-b border-slate-800">
-                  <span class="text-slate-400 font-light">Approvals & Blueprints (8%)</span>
-                  <span class="font-bold text-slate-200" id="outSanction">₹3,81,056</span>
-                </div>
-              </div>
+              <div class="text-3xl font-serif text-white mt-2" id="outTotalSum">₹47,63,200</div>
+              <div class="text-[11px] text-slate-400 mt-1 font-light">*Turnkey civil & finishing estimate.</div>
             </div>
-
-            <button type="button" onclick="navigate('contact')" class="mt-6 w-full bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-obsidian-950 font-bold py-3.5 rounded text-xs uppercase tracking-widest transition duration-300">
-              Lock In This Estimate &rarr;
+            <button type="button" onclick="openLeadModal()" class="mt-6 w-full bg-gold-500 hover:bg-gold-400 text-obsidian-950 text-center font-bold py-3.5 rounded text-xs uppercase tracking-widest transition block">
+              <i class="fa-solid fa-download mr-1.5"></i> Download PDF Estimate
             </button>
           </div>
-
         </div>
       </div>
     </section>
 
-    <!-- ================= 5. SPECIFICATIONS & PACKAGES ================= -->
+    <!-- ================= 6. PACKAGES & SPECIFICATIONS ================= -->
     <section id="view-packages" class="page-view hidden py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <div class="text-center max-w-3xl mx-auto mb-12">
         <span class="text-xs uppercase tracking-[0.25em] font-bold text-gold-600">Material Standard</span>
         <h2 class="text-3xl sm:text-5xl font-serif text-obsidian-900 mt-2">Specification Matrix</h2>
-        <p class="text-slate-500 text-xs sm:text-sm font-light mt-2">Transparent brand specifications with zero substitution guarantee.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        
-        <!-- Classic -->
-        <div class="bg-white rounded-lg border border-slate-200 p-8 flex flex-col justify-between shadow-sm hover:shadow-lg transition">
-          <div>
-            <span class="text-[10px] uppercase tracking-widest font-bold text-slate-400">Tier 01</span>
-            <h3 class="text-2xl font-serif font-bold text-slate-900 mt-1">Classic Standard</h3>
-            <div class="text-3xl font-serif text-slate-900 my-4">₹1,890 <span class="text-xs font-sans text-slate-500">/ sq.ft</span></div>
-            
-            <ul class="space-y-3 text-xs text-slate-600 border-t border-slate-100 pt-6">
-              <li><i class="fa-solid fa-check text-gold-600 mr-2"></i> <strong>Steel:</strong> Kamdhenu / Sunvik Fe550D</li>
-              <li><i class="fa-solid fa-check text-gold-600 mr-2"></i> <strong>Cement:</strong> Zuari / Dalmia 53 Grade</li>
-              <li><i class="fa-solid fa-check text-gold-600 mr-2"></i> <strong>Flooring:</strong> Vitrified Tiles (₹50/sq.ft)</li>
-              <li><i class="fa-solid fa-check text-gold-600 mr-2"></i> <strong>Sanitary:</strong> Hindware / Cera fittings</li>
-              <li><i class="fa-solid fa-check text-gold-600 mr-2"></i> <strong>Paints:</strong> Asian Paints Tractor Emulsion</li>
-            </ul>
-          </div>
-          <button type="button" onclick="navigate('contact')" class="mt-8 w-full border border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white py-3 rounded text-xs font-bold uppercase tracking-wider transition">Select Classic</button>
+        <div class="bg-white rounded-lg border border-slate-200 p-8 shadow-sm">
+          <h3 class="text-2xl font-serif font-bold text-slate-900">Classic Standard</h3>
+          <div class="text-3xl font-serif text-slate-900 my-4">₹1,890 <span class="text-xs font-sans text-slate-500">/ sq.ft</span></div>
+          <ul class="space-y-3 text-xs text-slate-600 border-t border-slate-100 pt-6">
+            <li><i class="fa-solid fa-check text-gold-600 mr-2"></i> Kamdhenu / Sunvik Fe550D Steel</li>
+            <li><i class="fa-solid fa-check text-gold-600 mr-2"></i> Zuari / Dalmia 53 Grade Cement</li>
+            <li><i class="fa-solid fa-check text-gold-600 mr-2"></i> Vitrified Tile Flooring (₹50/sq.ft)</li>
+          </ul>
         </div>
 
-        <!-- Executive -->
-        <div class="bg-obsidian-950 rounded-lg border-2 border-gold-500 p-8 flex flex-col justify-between shadow-2xl relative">
+        <div class="bg-obsidian-950 rounded-lg border-2 border-gold-500 p-8 text-white shadow-2xl relative">
           <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gold-500 text-obsidian-950 text-[10px] font-black uppercase px-4 py-0.5 rounded-full tracking-widest">
             Most Chosen
           </div>
-          <div>
-            <span class="text-[10px] uppercase tracking-widest font-bold text-gold-400">Tier 02</span>
-            <h3 class="text-2xl font-serif font-bold text-white mt-1">Executive Prime</h3>
-            <div class="text-3xl font-serif text-gold-400 my-4">₹2,290 <span class="text-xs font-sans text-slate-400">/ sq.ft</span></div>
-            
-            <ul class="space-y-3 text-xs text-slate-300 border-t border-slate-800 pt-6">
-              <li><i class="fa-solid fa-check text-gold-400 mr-2"></i> <strong>Steel:</strong> Tata Tiscon / JSW Neosteel Fe550D</li>
-              <li><i class="fa-solid fa-check text-gold-400 mr-2"></i> <strong>Cement:</strong> Ultratech / ACC 53 Grade</li>
-              <li><i class="fa-solid fa-check text-gold-400 mr-2"></i> <strong>Flooring:</strong> Glazed Vitrified Tiles (₹85/sq.ft)</li>
-              <li><i class="fa-solid fa-check text-gold-400 mr-2"></i> <strong>Sanitary:</strong> Jaquar / Kohler CP fittings</li>
-              <li><i class="fa-solid fa-check text-gold-400 mr-2"></i> <strong>Main Door:</strong> First quality Teak frame & shutter</li>
-            </ul>
-          </div>
-          <button type="button" onclick="navigate('contact')" class="mt-8 w-full bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-obsidian-950 font-bold py-3 rounded text-xs uppercase tracking-wider transition">Select Executive</button>
+          <h3 class="text-2xl font-serif font-bold text-white">Executive Prime</h3>
+          <div class="text-3xl font-serif text-gold-400 my-4">₹2,290 <span class="text-xs font-sans text-slate-400">/ sq.ft</span></div>
+          <ul class="space-y-3 text-xs text-slate-300 border-t border-slate-800 pt-6">
+            <li><i class="fa-solid fa-check text-gold-400 mr-2"></i> Tata Tiscon / JSW Neosteel Fe550D</li>
+            <li><i class="fa-solid fa-check text-gold-400 mr-2"></i> Ultratech / ACC 53 Grade Cement</li>
+            <li><i class="fa-solid fa-check text-gold-400 mr-2"></i> Jaquar / Kohler CP Bath Sets</li>
+            <li><i class="fa-solid fa-check text-gold-400 mr-2"></i> First Quality Teak Main Door</li>
+          </ul>
         </div>
 
-        <!-- Imperial -->
-        <div class="bg-white rounded-lg border border-slate-200 p-8 flex flex-col justify-between shadow-sm hover:shadow-lg transition">
-          <div>
-            <span class="text-[10px] uppercase tracking-widest font-bold text-slate-400">Tier 03</span>
-            <h3 class="text-2xl font-serif font-bold text-slate-900 mt-1">Imperial Bespoke</h3>
-            <div class="text-3xl font-serif text-slate-900 my-4">₹2,750 <span class="text-xs font-sans text-slate-500">/ sq.ft</span></div>
-            
-            <ul class="space-y-3 text-xs text-slate-600 border-t border-slate-100 pt-6">
-              <li><i class="fa-solid fa-check text-gold-600 mr-2"></i> <strong>Steel:</strong> Tata Tiscon Super Ductile</li>
-              <li><i class="fa-solid fa-check text-gold-600 mr-2"></i> <strong>Cement:</strong> Ultratech Super Weather Plus</li>
-              <li><i class="fa-solid fa-check text-gold-600 mr-2"></i> <strong>Flooring:</strong> Italian Marble / Hardwood</li>
-              <li><i class="fa-solid fa-check text-gold-600 mr-2"></i> <strong>Sanitary:</strong> Grohe / Toto automated sets</li>
-              <li><i class="fa-solid fa-check text-gold-600 mr-2"></i> <strong>Automation:</strong> Smart home lighting & CCTV</li>
-            </ul>
-          </div>
-          <button type="button" onclick="navigate('contact')" class="mt-8 w-full border border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white py-3 rounded text-xs font-bold uppercase tracking-wider transition">Select Imperial</button>
+        <div class="bg-white rounded-lg border border-slate-200 p-8 shadow-sm">
+          <h3 class="text-2xl font-serif font-bold text-slate-900">Imperial Bespoke</h3>
+          <div class="text-3xl font-serif text-slate-900 my-4">₹2,750 <span class="text-xs font-sans text-slate-500">/ sq.ft</span></div>
+          <ul class="space-y-3 text-xs text-slate-600 border-t border-slate-100 pt-6">
+            <li><i class="fa-solid fa-check text-gold-600 mr-2"></i> Tata Super Ductile Corrosion Proof</li>
+            <li><i class="fa-solid fa-check text-gold-600 mr-2"></i> Italian Marble & Teak Millwork</li>
+            <li><i class="fa-solid fa-check text-gold-600 mr-2"></i> Smart Lighting & Grohe Sanitary</li>
+          </ul>
         </div>
-
       </div>
     </section>
 
-    <!-- ================= 6. PORTFOLIO / GALLERY ================= -->
+    <!-- ================= 7. GALLERY ================= -->
     <section id="view-gallery" class="page-view hidden py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="text-xs uppercase tracking-[0.25em] font-bold text-gold-600">Visual Archives</span>
-        <h2 class="text-3xl sm:text-5xl font-serif text-obsidian-900 mt-2">Engineering Gallery</h2>
-        <p class="text-slate-500 text-xs sm:text-sm font-light mt-2">Explore active site execution, foundation reinforcement, and finished elevations across Tumkur.</p>
+        <span class="text-xs uppercase tracking-[0.25em] font-bold text-gold-600">Site Visuals</span>
+        <h2 class="text-3xl sm:text-5xl font-serif text-obsidian-900 mt-2">Execution Gallery</h2>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <div class="h-64 bg-obsidian-900 rounded-lg overflow-hidden relative p-6 flex flex-col justify-end text-white border border-slate-800">
-          <i class="fa-solid fa-trowel-bricks text-5xl text-gold-500/20 absolute top-6 right-6"></i>
-          <span class="text-[10px] text-gold-400 uppercase font-bold tracking-widest">Foundation</span>
-          <h4 class="font-serif text-lg font-bold">M25 Concrete Curing & Testing</h4>
-          <p class="text-xs text-slate-400">SS Puram Site</p>
+          <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcSR1z52OZ2zZqmNPHJgzynCbL21yaWJgiuB5kWDJENED4q7724vvwCGV3LrewxhqsrvrdsfyMtqM-OjPgg" alt="Civil Site" class="w-full h-full object-cover absolute inset-0" />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-transparent opacity-80"></div>
+          <span class="text-[10px] text-gold-400 uppercase font-bold tracking-widest relative z-10">Civil Site</span>
+          <h4 class="font-serif text-lg font-bold relative z-10">M25 Concrete Curing & Testing</h4>
+          <p class="text-xs text-slate-400 relative z-10">SS Puram Site, Tumkur</p>
         </div>
 
         <div class="h-64 bg-obsidian-900 rounded-lg overflow-hidden relative p-6 flex flex-col justify-end text-white border border-slate-800">
-          <i class="fa-solid fa-building text-5xl text-gold-500/20 absolute top-6 right-6"></i>
-          <span class="text-[10px] text-gold-400 uppercase font-bold tracking-widest">Commercial</span>
-          <h4 class="font-serif text-lg font-bold">Glass Curtain Elevation Assembly</h4>
-          <p class="text-xs text-slate-400">B.H. Road Promenade</p>
+          <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRP-MkSjwhJ1Tqe0_4CrUSWW4TlkmQcWy2MbRH1l8_-ZVxDenIiI6yOCpa5L_qK88jqXhwhFdxSwK4HoqM" alt="Modular Kitchen" class="w-full h-full object-cover absolute inset-0" />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-transparent opacity-80"></div>
+          <span class="text-[10px] text-gold-400 uppercase font-bold tracking-widest relative z-10">Interiors</span>
+          <h4 class="font-serif text-lg font-bold relative z-10">Modular Kitchen Assembly</h4>
+          <p class="text-xs text-slate-400 relative z-10">Vidyanagar Villa</p>
         </div>
 
         <div class="h-64 bg-obsidian-900 rounded-lg overflow-hidden relative p-6 flex flex-col justify-end text-white border border-slate-800">
-          <i class="fa-solid fa-couch text-5xl text-gold-500/20 absolute top-6 right-6"></i>
-          <span class="text-[10px] text-gold-400 uppercase font-bold tracking-widest">Interior</span>
-          <h4 class="font-serif text-lg font-bold">Teak Millwork & Italian Marble</h4>
-          <p class="text-xs text-slate-400">Vidyanagar Villa</p>
+          <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcRsioKAc915eCBpkNBUqLYmvNJVdLOZscTITgEyxgdQO4vdTv735b83826kkFfsJiLAnYGfGxLawLsLFHc" alt="Commercial Facade" class="w-full h-full object-cover absolute inset-0" />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-transparent opacity-80"></div>
+          <span class="text-[10px] text-gold-400 uppercase font-bold tracking-widest relative z-10">Commercial</span>
+          <h4 class="font-serif text-lg font-bold relative z-10">Glass Facade Installation</h4>
+          <p class="text-xs text-slate-400 relative z-10">B.H. Road Promenade</p>
         </div>
       </div>
     </section>
 
-    <!-- ================= 7. CONTACT US ================= -->
+    <!-- ================= 8. CONTACT US (EMAIL + DOWNLOAD GATING) ================= -->
     <section id="view-contact" class="page-view hidden py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
         <div class="lg:col-span-5 space-y-6">
           <div>
             <span class="text-xs uppercase tracking-[0.25em] font-bold text-gold-600">Client Advisory</span>
-            <h2 class="text-3xl sm:text-5xl font-serif text-obsidian-900 mt-2">Connect With Our Chief Engineers</h2>
-            <p class="text-slate-500 text-xs sm:text-sm font-light mt-2">Schedule an in-person site evaluation or consult our structural architects at our Tumkur corporate office.</p>
+            <h2 class="text-3xl sm:text-5xl font-serif text-obsidian-900 mt-2">Connect With Chief Engineers</h2>
+            <p class="text-slate-500 text-xs sm:text-sm font-light mt-2">Visit our corporate office at B.H. Road or send an email inquiry for project review and immediate PDF brochure access.</p>
+          </div>
+
+          <div class="bg-obsidian-950 p-6 rounded-xl border border-gold-500/30 text-white space-y-3">
+            <div class="text-xs uppercase tracking-widest text-gold-400 font-bold">Immediate Phone Assistance</div>
+            <a href="tel:+919876543210" class="text-2xl font-serif font-bold text-white hover:text-gold-400 transition block">
+              <i class="fa-solid fa-phone-volume text-gold-500 mr-2 text-xl"></i> +91 98765 43210
+            </a>
+            <p class="text-xs text-slate-400 font-light">Available Mon - Sat, 9:00 AM - 7:30 PM</p>
           </div>
 
           <div class="space-y-4 text-sm">
@@ -680,18 +620,19 @@
 
             <div class="flex items-start space-x-4">
               <div class="w-10 h-10 bg-gold-500/10 border border-gold-500/30 text-gold-600 rounded flex items-center justify-center flex-shrink-0">
-                <i class="fa-solid fa-phone"></i>
+                <i class="fa-solid fa-envelope"></i>
               </div>
               <div>
-                <h4 class="font-serif font-bold text-slate-900">Direct Line</h4>
-                <p class="text-slate-600 text-xs mt-1">+91 98765 43210 &bull; +91 816 2250000</p>
+                <h4 class="font-serif font-bold text-slate-900">Direct Email</h4>
+                <p class="text-slate-600 text-xs mt-1">inquiry@gooduconstructions.com</p>
               </div>
             </div>
           </div>
         </div>
 
+        <!-- Contact Enquire Form -->
         <div class="lg:col-span-7 bg-white p-6 sm:p-10 rounded-xl border border-slate-200 shadow-xl">
-          <h3 class="text-xl sm:text-2xl font-serif font-bold text-obsidian-900 mb-6">Schedule Consultation & Site Audit</h3>
+          <h3 class="text-xl sm:text-2xl font-serif font-bold text-obsidian-900 mb-6">Send Inquiry & Download Brochure</h3>
           
           <form id="leadCaptureForm" onsubmit="processLead(event)" class="space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -707,32 +648,36 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs uppercase font-bold tracking-wider text-slate-700 mb-1">Development Category</label>
-                <select id="leadType" class="w-full bg-slate-50 border border-slate-300 rounded p-3 text-xs focus:outline-gold-500">
-                  <option value="Residential Villa">Residential Villa / Independent House</option>
-                  <option value="Commercial Complex">Commercial & Retail Plaza</option>
-                  <option value="Executive Office">Executive Office Space</option>
-                  <option value="Architectural Blueprint Only">Architectural Blueprint & Sanction Only</option>
-                </select>
+                <label class="block text-xs uppercase font-bold tracking-wider text-slate-700 mb-1">Your Email Address *</label>
+                <input type="email" id="leadEmail" required placeholder="vikram@gmail.com" class="w-full bg-slate-50 border border-slate-300 rounded p-3 text-xs focus:outline-gold-500" />
               </div>
               <div>
                 <label class="block text-xs uppercase font-bold tracking-wider text-slate-700 mb-1">Site Location (Tumkur)</label>
-                <input type="text" id="leadLoc" placeholder="e.g., SS Puram, Batawadi" class="w-full bg-slate-50 border border-slate-300 rounded p-3 text-xs focus:outline-gold-500" />
+                <input type="text" id="leadLoc" placeholder="e.g., SS Puram, Batwadi" class="w-full bg-slate-50 border border-slate-300 rounded p-3 text-xs focus:outline-gold-500" />
               </div>
             </div>
 
             <div>
-              <label class="block text-xs uppercase font-bold tracking-wider text-slate-700 mb-1">Scope & Requirements</label>
-              <textarea id="leadDesc" rows="3" placeholder="Plot dimensions, estimated timeline, floors needed..." class="w-full bg-slate-50 border border-slate-300 rounded p-3 text-xs focus:outline-gold-500"></textarea>
+              <label class="block text-xs uppercase font-bold tracking-wider text-slate-700 mb-1">Service Required</label>
+              <select id="leadType" class="w-full bg-slate-50 border border-slate-300 rounded p-3 text-xs focus:outline-gold-500">
+                <option value="Turnkey Civil + Interior">Turnkey Civil Construction + Full Interior</option>
+                <option value="Luxury Interior Design Only">Luxury Interior Design Only (Modular Kitchen, Wardrobes)</option>
+                <option value="Residential Villa">Residential Villa (Civil Only)</option>
+                <option value="Commercial Complex">Commercial & Retail Plaza</option>
+                <option value="Architectural Blueprint Only">Architectural Blueprint & Sanction Only</option>
+              </select>
             </div>
 
-            <button type="submit" id="leadSubmitBtn" class="w-full bg-obsidian-950 hover:bg-black text-gold-400 hover:text-gold-300 font-bold py-4 rounded text-xs uppercase tracking-[0.2em] transition duration-300 shadow-md border border-gold-500/40">
-              Submit & Connect on WhatsApp
+            <div>
+              <label class="block text-xs uppercase font-bold tracking-wider text-slate-700 mb-1">Project Scope & Requirements</label>
+              <textarea id="leadDesc" rows="3" placeholder="Plot dimensions, estimated timeline, floors needed, interior preferences..." class="w-full bg-slate-50 border border-slate-300 rounded p-3 text-xs focus:outline-gold-500"></textarea>
+            </div>
+
+            <button type="submit" id="leadSubmitBtn" class="w-full bg-obsidian-950 hover:bg-black text-gold-400 hover:text-gold-300 font-bold py-4 rounded text-xs uppercase tracking-[0.2em] transition duration-300 shadow-md border border-gold-500/40 flex items-center justify-center">
+              <i class="fa-solid fa-download mr-2"></i> Submit Inquiry & Download Brochure
             </button>
 
-            <div id="leadStatusMsg" class="hidden text-center text-xs font-bold text-emerald-700 bg-emerald-50 py-2.5 rounded mt-3">
-              Inquiry registered! Opening direct engineering WhatsApp channel...
-            </div>
+            <div id="leadStatusMsg" class="hidden text-center text-xs font-bold py-2.5 rounded mt-3"></div>
           </form>
         </div>
       </div>
@@ -740,20 +685,271 @@
 
   </main>
 
+  <!-- Sticky Mobile Phone Call Action Bar -->
+  <div class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-obsidian-950 border-t border-slate-800 p-3 flex gap-2">
+    <a href="tel:+919876543210" class="flex-1 bg-gold-500 text-obsidian-950 font-bold text-xs py-3 rounded text-center uppercase tracking-wider flex items-center justify-center">
+      <i class="fa-solid fa-phone-volume mr-2"></i> Call Now
+    </a>
+    <button onclick="openLeadModal()" class="flex-1 bg-slate-800 text-gold-400 border border-slate-700 font-bold text-xs py-3 rounded text-center uppercase tracking-wider flex items-center justify-center">
+      <i class="fa-solid fa-download mr-2"></i> Brochure
+    </button>
+  </div>
+
+  <!-- ================= HIDDEN 5-PAGE PDF BROCHURE TEMPLATE ================= -->
+  <div style="position: absolute; left: -9999px; top: -9999px;">
+    <div id="pdf-export-template">
+      
+      <!-- PDF Page 1 -->
+      <div class="pdf-page">
+        <div class="flex justify-between items-start border-b border-gold-500/30 pb-4">
+          <div class="flex items-center space-x-3">
+            <div class="w-12 h-12 border border-gold-500 bg-gold-500/10 rounded-lg flex items-center justify-center text-gold-400 text-xl font-bold font-serif">G</div>
+            <div>
+              <span class="text-2xl font-bold tracking-[0.25em] text-white uppercase block leading-none font-serif">GOODU</span>
+              <span class="text-[8px] tracking-[0.35em] font-semibold text-gold-400 uppercase block mt-1">Constructions &bull; Interiors &bull; Tumkur</span>
+            </div>
+          </div>
+          <div class="text-right text-[9px] font-medium tracking-widest text-slate-400 uppercase">
+            <span>Corporate Profile</span><br /><span class="text-gold-400 font-bold">2026 Edition</span>
+          </div>
+        </div>
+
+        <div class="space-y-4 my-auto">
+          <div class="inline-block border border-gold-500/40 bg-gold-500/10 px-3.5 py-1 rounded-full text-[9px] font-bold uppercase tracking-[0.2em] text-gold-300">
+            Turnkey Civil &bull; Luxury Interior Studios &bull; EPC Contracts
+          </div>
+          <h1 class="text-4xl font-serif text-white leading-tight font-normal">
+            Landmark Living. <br /><span class="italic gold-gradient-text">Bespoke Spatial Luxury.</span>
+          </h1>
+          <div class="h-64 rounded-xl overflow-hidden border border-gold-500/30 relative">
+            <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRhuxih7SYtxFQrUi195xoBBRE8EfIwYYRW9YTrWZ0kdeCDegC4ciR6WHnMs0S_ylebn2zrGrsdAp05ykA" alt="Luxury Villa" class="w-full h-full object-cover" />
+          </div>
+          <p class="text-slate-300 text-xs font-light leading-relaxed max-w-xl">
+            Tumkur's premier design-and-build firm delivering bespoke luxury villas, Grade-A commercial architecture, German-engineered modular kitchens, and handcrafted teak woodwork under a single turnkey contract.
+          </p>
+        </div>
+
+        <div class="border-t border-slate-800 pt-4 grid grid-cols-3 gap-4 text-[10px] text-slate-400">
+          <div><span class="text-gold-400 font-bold uppercase block text-[9px]">Headquarters</span>Apex Tower, B.H. Road, Tumkur - 572102</div>
+          <div><span class="text-gold-400 font-bold uppercase block text-[9px]">Direct Desk</span>+91 98765 43210</div>
+          <div><span class="text-gold-400 font-bold uppercase block text-[9px]">Email Inquiries</span>inquiry@gooduconstructions.com</div>
+        </div>
+      </div>
+
+      <!-- PDF Page 2 -->
+      <div class="pdf-page">
+        <div class="flex justify-between items-center border-b border-slate-800 pb-2.5">
+          <span class="text-[9px] uppercase tracking-[0.25em] font-bold text-gold-500">The Goodu Charter & Civil Specifications</span>
+          <span class="text-[9px] font-serif text-slate-500">Gooduconstructions Tumkur &bull; Page 02</span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2.5 py-3 text-center bg-obsidian-900 border border-gold-500/20 rounded-xl">
+          <div><div class="font-serif text-xl text-gold-400 font-bold">150+</div><div class="text-[7px] uppercase font-bold text-slate-400">Sites Built</div></div>
+          <div class="border-l border-slate-800"><div class="font-serif text-xl text-gold-400 font-bold">1.2M+</div><div class="text-[7px] uppercase font-bold text-slate-400">Sq.Ft Developed</div></div>
+          <div class="border-l border-slate-800"><div class="font-serif text-xl text-gold-400 font-bold">100%</div><div class="text-[7px] uppercase font-bold text-slate-400">TUDA & Vastu</div></div>
+          <div class="border-l border-slate-800"><div class="font-serif text-xl text-gold-400 font-bold">10 Yrs</div><div class="text-[7px] uppercase font-bold text-slate-400">RCC Warranty</div></div>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-lg font-serif text-white font-bold">Turnkey Civil Construction Tiers</h3>
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="bg-obsidian-900 p-3.5 rounded-lg border border-slate-800">
+              <span class="text-[7px] font-bold uppercase text-slate-400">Tier 01</span>
+              <h4 class="font-serif text-sm font-bold text-white mt-0.5">Classic Standard</h4>
+              <div class="text-sm font-serif text-gold-400 my-1 font-bold">₹1,890 / sqft</div>
+              <ul class="text-[9px] text-slate-300 space-y-1">
+                <li>&bull; Kamdhenu / Sunvik Fe550D</li>
+                <li>&bull; Zuari / Dalmia 53 Grade</li>
+                <li>&bull; Vitrified Tiles (₹50/sq.ft)</li>
+                <li>&bull; Hindware / Cera Fittings</li>
+              </ul>
+            </div>
+            <div class="bg-obsidian-900 p-3.5 rounded-lg border-2 border-gold-500">
+              <span class="text-[7px] font-bold uppercase text-gold-400">Tier 02 - Most Selected</span>
+              <h4 class="font-serif text-sm font-bold text-white mt-0.5">Executive Prime</h4>
+              <div class="text-sm font-serif text-gold-400 my-1 font-bold">₹2,290 / sqft</div>
+              <ul class="text-[9px] text-slate-300 space-y-1">
+                <li>&bull; Tata Tiscon Fe550D Steel</li>
+                <li>&bull; Ultratech 53 Grade Cement</li>
+                <li>&bull; Glazed Tiles (₹85/sq.ft)</li>
+                <li>&bull; Jaquar / Kohler CP Bath</li>
+              </ul>
+            </div>
+            <div class="bg-obsidian-900 p-3.5 rounded-lg border border-slate-800">
+              <span class="text-[7px] font-bold uppercase text-slate-400">Tier 03</span>
+              <h4 class="font-serif text-sm font-bold text-white mt-0.5">Imperial Bespoke</h4>
+              <div class="text-sm font-serif text-gold-400 my-1 font-bold">₹2,750 / sqft</div>
+              <ul class="text-[9px] text-slate-300 space-y-1">
+                <li>&bull; Tata Super Ductile Steel</li>
+                <li>&bull; Ultratech Super Weather Plus</li>
+                <li>&bull; Italian Marble / Teak Wood</li>
+                <li>&bull; Grohe Automated Fittings</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-obsidian-900/80 border border-slate-800 rounded-xl p-3.5 flex items-center gap-4">
+          <div class="w-36 h-24 rounded-lg overflow-hidden border border-gold-500/30 flex-shrink-0">
+            <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcSR1z52OZ2zZqmNPHJgzynCbL21yaWJgiuB5kWDJENED4q7724vvwCGV3LrewxhqsrvrdsfyMtqM-OjPgg" alt="Foundation" class="w-full h-full object-cover" />
+          </div>
+          <div>
+            <h4 class="font-serif font-bold text-gold-400 text-xs mb-1">Quality Gate: Rebar & Soil Verification</h4>
+            <p class="text-[10px] text-slate-300 font-light leading-relaxed">
+              Every Gooduconstructions site undergoes ultrasonic steel rebar testing, M25 computerized mix curing, and TUDA municipal bylaw alignments before handover.
+            </p>
+          </div>
+        </div>
+
+        <div class="text-center text-[8px] text-slate-500 border-t border-slate-800 pt-2.5">
+          * All rates include structural blueprints, municipal TUDA sanctioning, labor contracting, and certified material procurement.
+        </div>
+      </div>
+
+      <!-- PDF Page 3 -->
+      <div class="pdf-page">
+        <div class="flex justify-between items-center border-b border-slate-800 pb-2.5">
+          <span class="text-[9px] uppercase tracking-[0.25em] font-bold text-gold-500">Interior Studio &bull; Modular Kitchen Architecture</span>
+          <span class="text-[9px] font-serif text-slate-500">Gooduconstructions Tumkur &bull; Page 03</span>
+        </div>
+
+        <div>
+          <span class="text-[8px] uppercase tracking-[0.2em] text-gold-400 font-bold">Culinary Ergonomics</span>
+          <h2 class="text-2xl font-serif font-bold text-white mt-0.5">German Precision Modular Kitchens</h2>
+          <p class="text-[10px] text-slate-300 font-light mt-1">Calibrated IS 710 BWP Marine Ply, acrylic high-gloss shutters, and Hafele hardware.</p>
+        </div>
+
+        <div class="h-48 rounded-xl overflow-hidden border border-gold-500/30 relative">
+          <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRP-MkSjwhJ1Tqe0_4CrUSWW4TlkmQcWy2MbRH1l8_-ZVxDenIiI6yOCpa5L_qK88jqXhwhFdxSwK4HoqM" alt="Kitchen" class="w-full h-full object-cover" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-obsidian-900 p-3.5 rounded-lg border border-slate-800">
+            <h4 class="font-serif font-bold text-gold-400 text-xs mb-1">Carcass & Core Substrate</h4>
+            <p class="text-[9.5px] text-slate-300 font-light leading-relaxed">
+              100% Calibrated IS 710 Boiling Water Proof (BWP) Marine Ply treated against moisture absorption and subterranean termites.
+            </p>
+          </div>
+          <div class="bg-obsidian-900 p-3.5 rounded-lg border border-slate-800">
+            <h4 class="font-serif font-bold text-gold-400 text-xs mb-1">Fittings & Hardware</h4>
+            <p class="text-[9.5px] text-slate-300 font-light leading-relaxed">
+              Certified Hafele / Hettich soft-close tandem drawer systems, magic corners, anti-fingerprint lift-ups, and 60kg rated pantries.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-obsidian-900/80 border border-gold-500/20 p-3.5 rounded-lg flex items-center justify-between">
+          <div><h4 class="font-serif font-bold text-white text-xs">45-Day Handover Protocol</h4><p class="text-[9px] text-slate-400">Dry-site assembly with zero disruption.</p></div>
+          <span class="text-gold-400 font-bold text-[10px] uppercase tracking-widest border border-gold-500/40 px-2.5 py-1 rounded">10-Yr Core Warranty</span>
+        </div>
+
+        <div class="text-center text-[8px] text-slate-500 border-t border-slate-800 pt-2.5">
+          Gooduconstructions Interior Studio &bull; Precision Modular Cabinetry
+        </div>
+      </div>
+
+      <!-- PDF Page 4 -->
+      <div class="pdf-page">
+        <div class="flex justify-between items-center border-b border-slate-800 pb-2.5">
+          <span class="text-[9px] uppercase tracking-[0.25em] font-bold text-gold-500">Interior Studio &bull; Wardrobes, Ceilings & Millwork</span>
+          <span class="text-[9px] font-serif text-slate-500">Gooduconstructions Tumkur &bull; Page 04</span>
+        </div>
+
+        <div>
+          <span class="text-[8px] uppercase tracking-[0.2em] text-gold-400 font-bold">Sanctuary Living</span>
+          <h2 class="text-2xl font-serif font-bold text-white mt-0.5">Master Suites & Bespoke Closets</h2>
+          <p class="text-[10px] text-slate-300 font-light mt-1">Tinted Saint-Gobain lacquered glass, fluted acoustic paneling, and intelligent LED lighting.</p>
+        </div>
+
+        <div class="h-48 rounded-xl overflow-hidden border border-gold-500/30 relative">
+          <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcQTso1eSKcCUZwRFkw4Wq7gw0kJ9-iAV0XbIxBI0rL__853m6JguEPU3IKFxrPm1b41pofEGS63FqVtwrI" alt="Walk-in Closet" class="w-full h-full object-cover" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-obsidian-900 p-3.5 rounded-lg border border-slate-800">
+            <h4 class="font-serif font-bold text-gold-400 text-xs mb-1">Gyproc False Ceilings</h4>
+            <p class="text-[9.5px] text-slate-300 font-light leading-relaxed">
+              Anti-crack galvanized channel framing with concealed 3000K warm white coves and magnetic track spotlights (CRI 90+).
+            </p>
+          </div>
+          <div class="bg-obsidian-900 p-3.5 rounded-lg border border-slate-800">
+            <h4 class="font-serif font-bold text-gold-400 text-xs mb-1">Handcrafted Teak Millwork</h4>
+            <p class="text-[9.5px] text-slate-300 font-light leading-relaxed">
+              Seasoned CP Teak main doors with 5-axis CNC carvings, fluted partition screens, and floating TV consoles.
+            </p>
+          </div>
+        </div>
+
+        <div class="text-center text-[8px] text-slate-500 border-t border-slate-800 pt-2.5">
+          Gooduconstructions Interior Studio &bull; Lighting, Closets & Woodcraft
+        </div>
+      </div>
+
+      <!-- PDF Page 5 -->
+      <div class="pdf-page">
+        <div class="flex justify-between items-center border-b border-slate-800 pb-2.5">
+          <span class="text-[9px] uppercase tracking-[0.25em] font-bold text-gold-500">Commercial Landmarks & Advisory</span>
+          <span class="text-[9px] font-serif text-slate-500">Gooduconstructions Tumkur &bull; Page 05</span>
+        </div>
+
+        <div>
+          <h3 class="text-lg font-serif text-white font-bold mb-2">Commercial Landmarks & Plazas</h3>
+          <div class="grid grid-cols-12 gap-3 items-center bg-obsidian-900 border border-slate-800 rounded-xl p-3">
+            <div class="col-span-4 h-28 rounded-lg overflow-hidden border border-gold-500/30">
+              <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcRsioKAc915eCBpkNBUqLYmvNJVdLOZscTITgEyxgdQO4vdTv735b83826kkFfsJiLAnYGfGxLawLsLFHc" alt="Commercial Facade" class="w-full h-full object-cover" />
+            </div>
+            <div class="col-span-8">
+              <h4 class="font-serif font-bold text-white text-sm">Goodu Galleria Commercial Plaza</h4>
+              <p class="text-[9px] text-gold-400 mb-1">B.H. Road Promenade, Tumkur</p>
+              <p class="text-[9.5px] text-slate-400 font-light leading-relaxed">
+                18,500 sq.ft G+4 retail complex featuring glass curtain wall elevation, double basement parking, and Grade-A office layouts.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-obsidian-900 border border-slate-800 p-3.5 rounded-xl">
+          <h4 class="font-serif font-bold text-white text-xs mb-2 text-gold-400">Integrated Turnkey Workflow</h4>
+          <div class="grid grid-cols-4 gap-2 text-center text-[8px]">
+            <div class="bg-obsidian-950 p-2 rounded border border-slate-800"><span class="text-gold-400 font-bold block">01. Discovery</span><span class="text-slate-400">Vastu soil test</span></div>
+            <div class="bg-obsidian-950 p-2 rounded border border-slate-800"><span class="text-gold-400 font-bold block">02. 3D Blueprint</span><span class="text-slate-400">TUDA sanction</span></div>
+            <div class="bg-obsidian-950 p-2 rounded border border-slate-800"><span class="text-gold-400 font-bold block">03. Civil Build</span><span class="text-slate-400">RCC frame QC</span></div>
+            <div class="bg-obsidian-950 p-2 rounded border border-slate-800"><span class="text-gold-400 font-bold block">04. Fitout</span><span class="text-slate-400">Turnkey handover</span></div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-r from-obsidian-900 via-obsidian-800 to-obsidian-900 border border-gold-500/40 p-4.5 rounded-xl text-center">
+          <h4 class="text-lg font-serif font-bold text-white mb-0.5">Schedule Your Site Audit & 3D Consultation</h4>
+          <p class="text-[9.5px] text-slate-300 font-light max-w-md mx-auto mb-2.5">
+            Meet our chief structural engineer and interior architect at our Tumkur corporate office.
+          </p>
+          <div class="text-xs font-bold text-gold-400 tracking-wider">
+            <i class="fa-solid fa-phone mr-1"></i> +91 98765 43210 &bull; <i class="fa-solid fa-envelope mx-1"></i> inquiry@gooduconstructions.com
+          </div>
+        </div>
+
+        <div class="text-center text-[8px] text-slate-600 border-t border-slate-800 pt-2.5">
+          &copy; 2026 Gooduconstructions. Apex Tower, B.H. Road, Tumkur - 572102, Karnataka. All rights reserved.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
   <!-- Footer -->
-  <footer class="bg-obsidian-950 text-slate-400 text-xs border-t border-white/5 py-12">
+  <footer class="bg-obsidian-950 text-slate-400 text-xs border-t border-white/5 py-12 mb-14 lg:mb-0">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
       <div class="space-y-2">
         <div class="text-lg font-serif font-bold text-white tracking-widest uppercase">GOODU CONSTRUCTIONS</div>
-        <p class="text-slate-400 text-xs font-light">Tumkur's premier turnkey builders & architectural engineering firm.</p>
+        <p class="text-slate-400 text-xs font-light">Tumkur's turnkey civil builders & luxury interior design firm.</p>
       </div>
 
       <div>
         <h4 class="text-white text-xs font-bold uppercase tracking-wider mb-3">Explore</h4>
         <ul class="space-y-1.5 font-light">
           <li><button type="button" onclick="navigate('home')" class="hover:text-gold-400">Home Showcase</button></li>
-          <li><button type="button" onclick="navigate('about')" class="hover:text-gold-400">Our Story</button></li>
-          <li><button type="button" onclick="navigate('projects')" class="hover:text-gold-400">Developments</button></li>
+          <li><button type="button" onclick="navigate('interior')" class="hover:text-gold-400 text-gold-400 font-semibold">Luxury Interiors</button></li>
+          <li><button type="button" onclick="navigate('projects')" class="hover:text-gold-400">Civil Projects</button></li>
           <li><button type="button" onclick="navigate('calculator')" class="hover:text-gold-400">Cost Estimator</button></li>
         </ul>
       </div>
@@ -764,9 +960,9 @@
       </div>
 
       <div>
-        <h4 class="text-white text-xs font-bold uppercase tracking-wider mb-3">Contact</h4>
+        <h4 class="text-white text-xs font-bold uppercase tracking-wider mb-3">Direct Contact</h4>
         <p class="font-light">Apex Tower, B.H. Road, Tumkur - 572102</p>
-        <p class="mt-1 text-gold-400 font-bold">+91 98765 43210</p>
+        <p class="mt-1"><a href="tel:+919876543210" class="text-gold-400 font-bold"><i class="fa-solid fa-phone mr-1"></i> +91 98765 43210</a></p>
       </div>
     </div>
     <div class="max-w-7xl mx-auto px-4 mt-8 pt-4 border-t border-slate-900 text-center text-slate-600 text-[11px]">
@@ -774,13 +970,13 @@
     </div>
   </footer>
 
-  <!-- App Logic -->
+  <!-- Core App Logic with Automated PDF Generation -->
   <script>
     let currentRate = 2290;
-    const WHATSAPP_NUM = "919876543210";
+    const FORMSPREE_ENDPOINT = "https://formspree.io/f/mqkenvge"; // Replace with your Formspree endpoint
 
-    // 1. Navigation Controller (Supports direct calls & browser hash)
-    function navigate(viewId, subFilter = null) {
+    // 1. Navigation Controller
+    function navigate(viewId) {
       if (!viewId) viewId = 'home';
       
       const views = document.querySelectorAll('.page-view');
@@ -796,7 +992,6 @@
         if (home) home.classList.remove('hidden');
       }
 
-      // Update Nav active styling
       document.querySelectorAll('.nav-item').forEach(btn => {
         if (btn.dataset.view === viewId) {
           btn.classList.add('text-gold-400');
@@ -807,13 +1002,8 @@
         }
       });
 
-      // Close mobile menu
       const mobileMenu = document.getElementById('mobileMenu');
       if (mobileMenu) mobileMenu.classList.add('hidden');
-
-      if (viewId === 'projects' && subFilter) {
-        filterProjects(subFilter);
-      }
     }
 
     // 2. Mobile Menu Toggle
@@ -831,30 +1021,7 @@
       }
     });
 
-    // 3. Project Filter
-    function filterProjects(cat) {
-      const items = document.querySelectorAll('.project-item');
-      items.forEach(item => {
-        if (cat === 'all' || item.classList.contains(cat)) {
-          item.classList.remove('hidden');
-        } else {
-          item.classList.add('hidden');
-        }
-      });
-
-      document.querySelectorAll('.filter-tab-btn').forEach(btn => {
-        btn.classList.remove('bg-obsidian-950', 'text-gold-400', 'shadow');
-        btn.classList.add('bg-slate-200', 'text-slate-700');
-      });
-
-      const activeBtn = document.getElementById(`btn-filter-${cat}`);
-      if (activeBtn) {
-        activeBtn.classList.remove('bg-slate-200', 'text-slate-700');
-        activeBtn.classList.add('bg-obsidian-950', 'text-gold-400', 'shadow');
-      }
-    }
-
-    // 4. Estimator
+    // 3. Estimator Logic
     function selectTier(rate, btnEl) {
       currentRate = rate;
       document.querySelectorAll('.tier-btn').forEach(b => {
@@ -877,62 +1044,67 @@
       const multiplier = floorSelect ? parseFloat(floorSelect.value) || 1.0 : 1.0;
 
       const total = area * currentRate * multiplier;
-      const rcc = total * 0.52;
-      const finish = total * 0.26;
-      const mep = total * 0.14;
-      const sanction = total * 0.08;
-
       const toINR = (num) => '₹' + Math.round(num).toLocaleString('en-IN');
 
       const outTotal = document.getElementById('outTotalSum');
       if (outTotal) outTotal.innerText = toINR(total);
-      
-      const outRcc = document.getElementById('outRcc');
-      if (outRcc) outRcc.innerText = toINR(rcc);
-
-      const outFinish = document.getElementById('outFinish');
-      if (outFinish) outFinish.innerText = toINR(finish);
-
-      const outMep = document.getElementById('outMep');
-      if (outMep) outMep.innerText = toINR(mep);
-
-      const outSanction = document.getElementById('outSanction');
-      if (outSanction) outSanction.innerText = toINR(sanction);
     }
 
-    // 5. Contact Form Lead Dispatch
-    function processLead(e) {
+    // 4. Automated Multi-Page PDF Download Engine
+    async function triggerBrochurePDFDownload() {
+      const element = document.getElementById('pdf-export-template');
+      const opt = {
+        margin:       0,
+        filename:     'Gooduconstructions_Luxury_Brochure_2026.pdf',
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2, useCORS: true, backgroundColor: '#07080B' },
+        jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+      };
+
+      try {
+        await html2pdf().set(opt).from(element).save();
+      } catch (err) {
+        console.error("PDF auto-export error:", err);
+      }
+    }
+
+    // 5. Contact Form Submission (Transmits lead & downloads brochure PDF)
+    async function processLead(e) {
       e.preventDefault();
       const submitBtn = document.getElementById('leadSubmitBtn');
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.innerText = "Securing Reservation...";
-      }
-
-      const name = document.getElementById('leadName').value.trim();
-      const phone = document.getElementById('leadPhone').value.trim();
-      const type = document.getElementById('leadType').value;
-      const loc = document.getElementById('leadLoc').value.trim() || 'Tumkur';
-      const desc = document.getElementById('leadDesc').value.trim() || 'Direct Inquiry';
-
       const msg = document.getElementById('leadStatusMsg');
-      if (msg) msg.classList.remove('hidden');
+      
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Generating PDF Brochure...';
 
-      const waMsg = `*Inquiry - Gooduconstructions (Tumkur)*%0A` +
-                    `*Name:* ${encodeURIComponent(name)}%0A` +
-                    `*Phone:* ${encodeURIComponent(phone)}%0A` +
-                    `*Type:* ${encodeURIComponent(type)}%0A` +
-                    `*Location:* ${encodeURIComponent(loc)}%0A` +
-                    `*Details:* ${encodeURIComponent(desc)}`;
+      const payload = {
+        name: document.getElementById('leadName').value.trim(),
+        phone: document.getElementById('leadPhone').value.trim(),
+        email: document.getElementById('leadEmail').value.trim(),
+        location: document.getElementById('leadLoc').value.trim() || 'Tumkur',
+        service_type: document.getElementById('leadType').value,
+        details: document.getElementById('leadDesc').value.trim() || 'General Consultation'
+      };
 
-      setTimeout(() => {
-        window.open(`https://wa.me/${WHATSAPP_NUM}?text=${waMsg}`, '_blank');
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.innerText = "Submit & Connect on WhatsApp";
-        }
-        e.target.reset();
-      }, 800);
+      // Asynchronously send to Formspree
+      try {
+        fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        }).catch(err => console.warn(err));
+      } catch(err) {}
+
+      // Trigger automatic PDF compilation & download
+      await triggerBrochurePDFDownload();
+
+      msg.classList.remove('hidden');
+      msg.className = "text-center text-xs font-bold text-emerald-700 bg-emerald-50 py-2.5 rounded mt-3 border border-emerald-200";
+      msg.innerText = "✓ Inquiry received! Your 2026 PDF brochure has been downloaded to your device.";
+      
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '<i class="fa-solid fa-download mr-2"></i> Submit Inquiry & Download Brochure';
+      e.target.reset();
     }
 
     // 6. 10-Second Lead Generation Modal Controller
@@ -947,38 +1119,52 @@
       sessionStorage.setItem('goodu_modal_dismissed', 'true');
     }
 
-    function processPopupLead(e) {
+    async function processPopupLead(e) {
       e.preventDefault();
       const btn = document.getElementById('popSubmitBtn');
+      const status = document.getElementById('popStatusMsg');
       btn.disabled = true;
-      btn.innerText = "Connecting...";
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Generating PDF...';
 
-      const name = document.getElementById('popName').value.trim();
-      const phone = document.getElementById('popPhone').value.trim();
-      const type = document.getElementById('popType').value;
-      const loc = document.getElementById('popLoc').value.trim() || 'Tumkur';
+      const payload = {
+        name: document.getElementById('popName').value.trim(),
+        phone: document.getElementById('popPhone').value.trim(),
+        email: document.getElementById('popEmail').value.trim(),
+        location: document.getElementById('popLoc').value.trim() || 'Tumkur',
+        service_type: document.getElementById('popType').value,
+        source: '10-Second Brochure Modal'
+      };
 
-      const waMsg = `*Fast Quote Request - Gooduconstructions*%0A` +
-                    `*Name:* ${encodeURIComponent(name)}%0A` +
-                    `*Phone:* ${encodeURIComponent(phone)}%0A` +
-                    `*Type:* ${encodeURIComponent(type)}%0A` +
-                    `*Location:* ${encodeURIComponent(loc)}`;
+      try {
+        fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        }).catch(err => console.warn(err));
+      } catch(err) {}
 
-      closeLeadModal();
-      window.open(`https://wa.me/${WHATSAPP_NUM}?text=${waMsg}`, '_blank');
-      btn.disabled = false;
-      btn.innerText = "Get Instant Free Quote →";
-      e.target.reset();
+      await triggerBrochurePDFDownload();
+
+      status.classList.remove('hidden');
+      status.innerText = "✓ Brochure downloaded! Connecting with our engineering desk...";
+      
+      setTimeout(() => {
+        closeLeadModal();
+        e.target.reset();
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-file-pdf mr-2"></i> Submit & Download PDF Brochure';
+        status.classList.add('hidden');
+      }, 2500);
     }
 
-    // Trigger Lead Popup exactly after 10 seconds
+    // Trigger Popup after 10 seconds
     setTimeout(() => {
       if (!sessionStorage.getItem('goodu_modal_dismissed')) {
         openLeadModal();
       }
     }, 10000);
 
-    // 7. Hash Listener & Initializer
+    // 7. Router Initializers
     window.addEventListener('hashchange', () => {
       const hash = window.location.hash.replace('#', '');
       if (hash) navigate(hash);
